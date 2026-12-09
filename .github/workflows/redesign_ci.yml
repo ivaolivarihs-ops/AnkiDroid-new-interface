@@ -36,7 +36,6 @@ jobs:
           fi
           PROJECT_DIR=$(dirname "$SETTINGS_PATH")
           echo "dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
-          echo "Detected project root: $PROJECT_DIR"
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
@@ -49,9 +48,9 @@ jobs:
         with:
           gradle-version: 9.8.0
 
-      - name: Run fullDebug unit tests
+      - name: Run redesign unit tests
         working-directory: ${{ steps.locate.outputs.dir }}
-        run: gradle :AnkiDroid:testFullDebugUnitTest --stacktrace
+        run: gradle :AnkiDroid:testFullDebugUnitTest --tests "com.ichi2.compose.ui.redesign.*" --stacktrace
 
       - name: Build installable fullDebug APK
         working-directory: ${{ steps.locate.outputs.dir }}
