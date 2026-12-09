@@ -90,6 +90,18 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.ichi2.compose.theme.AnkiDroidTheme
+import com.ichi2.compose.ui.redesign.BattleDragonHudStrip
+import com.ichi2.compose.ui.redesign.BattleHudState
+import com.ichi2.compose.ui.redesign.rememberRedesignTokens
 import timber.log.Timber
 import kotlin.math.abs
 import kotlin.math.max
@@ -168,6 +180,22 @@ class ReviewerFragment :
         setupTypeAnswer()
         setupAnswerButtons()
         setupCounts()
+        binding.battleHudCompose.setContent {
+            AnkiDroidTheme {
+                val tokens = rememberRedesignTokens()
+                var battleState by remember { mutableStateOf(BattleHudState()) }
+                LaunchedEffect(viewModel) {
+                    viewModel.answerFeedbackFlow.collect { rating ->
+                        battleState = battleState.applyAnswer(rating)
+                    }
+                }
+                BattleDragonHudStrip(
+                    state = battleState,
+                    tokens = tokens,
+                    modifier = Modifier.padding(vertical = 2.dp),
+                )
+            }
+        }
         setupMenu()
         setupToolbarPosition()
         setupAnswerTimer()

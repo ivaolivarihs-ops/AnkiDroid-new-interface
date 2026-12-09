@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,6 +37,7 @@ fun ModernDeckPickerScreen(
     viewModel: DeckPickerViewModel,
     onAddNote: () -> Unit,
     modifier: Modifier = Modifier,
+    showFab: Boolean = false,
     dailyGoal: Int = 250,
     studiedTodayCount: Int = 0,
     level: Int = 1,
@@ -49,55 +51,62 @@ fun ModernDeckPickerScreen(
 
     AnkiDroidTheme {
         val tokens = rememberRedesignTokens()
-        Scaffold(
+        Surface(
             modifier = modifier.fillMaxSize(),
-            floatingActionButton = {
-                AnkiDroidExtendedFab(
-                    onClick = onAddNote,
-                    icon = { Text("+", style = MaterialTheme.typography.titleLarge) },
-                    text = { Text("Add") },
-                )
-            },
-        ) { innerPadding ->
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-                    .padding(horizontal = 16.dp),
-            ) {
-                OutlinedTextField(
-                    value = searchQuery,
-                    onValueChange = { query ->
-                        searchQuery = query
-                        viewModel.updateDeckFilter(query)
-                    },
+            color = MaterialTheme.colorScheme.background,
+        ) {
+            Scaffold(
+                modifier = Modifier.fillMaxSize(),
+                floatingActionButton = {
+                    if (showFab) {
+                        AnkiDroidExtendedFab(
+                            onClick = onAddNote,
+                            icon = { Text("+", style = MaterialTheme.typography.titleLarge) },
+                            text = { Text("Add") },
+                        )
+                    }
+                },
+            ) { innerPadding ->
+                Column(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 8.dp),
-                    placeholder = { Text("Search decks") },
-                    singleLine = true,
-                    shape = RoundedCornerShape(999.dp),
-                )
+                        .fillMaxSize()
+                        .padding(innerPadding)
+                        .padding(horizontal = 16.dp),
+                ) {
+                    OutlinedTextField(
+                        value = searchQuery,
+                        onValueChange = { query ->
+                            searchQuery = query
+                            viewModel.updateDeckFilter(query)
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp),
+                        placeholder = { Text("Search decks") },
+                        singleLine = true,
+                        shape = RoundedCornerShape(999.dp),
+                    )
 
-                DeckListContent(
-                    decks = flattened.data,
-                    totalCardsDue = totalCardsDue,
-                    studiedTodayCount = studiedTodayCount,
-                    dailyGoal = dailyGoal,
-                    level = level,
-                    xpProgress = xpProgress,
-                    studiedToday = studiedToday,
-                    hasNoCards = hasNoCards,
-                    tokens = tokens,
-                    onStudyNext = { viewModel.requestStudySelectedDeck() },
-                    onDeckClick = { deck ->
-                        viewModel.selectDeck(deck.did)
-                        viewModel.requestStudySelectedDeck()
-                    },
-                    onDeckLongClick = { deck -> viewModel.requestContextMenu(deck.did) },
-                    onToggleExpand = { deck -> viewModel.toggleDeckExpand(deck.did) },
-                    onAddNote = onAddNote,
-                )
+                    DeckListContent(
+                        decks = flattened.data,
+                        totalCardsDue = totalCardsDue,
+                        studiedTodayCount = studiedTodayCount,
+                        dailyGoal = dailyGoal,
+                        level = level,
+                        xpProgress = xpProgress,
+                        studiedToday = studiedToday,
+                        hasNoCards = hasNoCards,
+                        tokens = tokens,
+                        onStudyNext = { viewModel.requestStudySelectedDeck() },
+                        onDeckClick = { deck ->
+                            viewModel.selectDeck(deck.did)
+                            viewModel.requestStudySelectedDeck()
+                        },
+                        onDeckLongClick = { deck -> viewModel.requestContextMenu(deck.did) },
+                        onToggleExpand = { deck -> viewModel.toggleDeckExpand(deck.did) },
+                        onAddNote = onAddNote,
+                    )
+                }
             }
         }
     }

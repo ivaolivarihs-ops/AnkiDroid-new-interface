@@ -83,6 +83,13 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
+        <androidx.compose.ui.platform.ComposeView
+            android:id="@+id/battle_hud_compose"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/reviewer_side_margin"
+            android:layout_marginBottom="4dp" />
+
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/web_view_container"
             style="@style/CardView.ViewerStyle"
