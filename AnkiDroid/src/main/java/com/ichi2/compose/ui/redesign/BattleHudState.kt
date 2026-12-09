@@ -31,28 +31,25 @@ data class BattleHudState(
                     copy(playerHp = nextPlayer, combo = 0)
                 }
             }
-            Rating.HARD, Rating.GOOD, Rating.EASY -> {
-                val dmg =
-                    when (rating) {
-                        Rating.HARD -> DMG_HARD
-                        Rating.GOOD -> DMG_GOOD
-                        Rating.EASY -> DMG_EASY
-                        else -> 0
-                    }
-                val nextDragon = (dragonHp - dmg).coerceAtLeast(0)
-                if (nextDragon == 0) {
-                    copy(
-                        dragonHp = maxDragonHp,
-                        playerHp = (playerHp + 10).coerceAtMost(maxPlayerHp),
-                        wins = wins + 1,
-                        combo = combo + 1,
-                    )
-                } else {
-                    copy(dragonHp = nextDragon, combo = combo + 1)
-                }
-            }
-            else -> this
+            Rating.HARD -> applyDamage(DMG_HARD)
+            Rating.GOOD -> applyDamage(DMG_GOOD)
+            Rating.EASY -> applyDamage(DMG_EASY)
+            Rating.UNRECOGNIZED -> this
         }
+
+    private fun applyDamage(dmg: Int): BattleHudState {
+        val nextDragon = (dragonHp - dmg).coerceAtLeast(0)
+        return if (nextDragon == 0) {
+            copy(
+                dragonHp = maxDragonHp,
+                playerHp = (playerHp + 10).coerceAtMost(maxPlayerHp),
+                wins = wins + 1,
+                combo = combo + 1,
+            )
+        } else {
+            copy(dragonHp = nextDragon, combo = combo + 1)
+        }
+    }
 
     companion object {
         const val DEFAULT_MAX_HP = 100
