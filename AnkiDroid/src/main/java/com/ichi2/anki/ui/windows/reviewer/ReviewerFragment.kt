@@ -90,14 +90,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.ichi2.compose.theme.AnkiDroidTheme
 import com.ichi2.compose.ui.redesign.BattleDragonHudStrip
 import com.ichi2.compose.ui.redesign.BattleHudState
@@ -192,7 +189,6 @@ class ReviewerFragment :
                 BattleDragonHudStrip(
                     state = battleState,
                     tokens = tokens,
-                    modifier = Modifier.padding(vertical = 2.dp),
                 )
             }
         }
