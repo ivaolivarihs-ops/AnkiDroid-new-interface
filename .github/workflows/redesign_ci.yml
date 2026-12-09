@@ -46,18 +46,16 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-
-      - name: Grant execute permission for gradlew
-        working-directory: ${{ steps.locate.outputs.dir }}
-        run: chmod +x ./gradlew
+        with:
+          gradle-version: 9.8.0
 
       - name: Run fullDebug unit tests
         working-directory: ${{ steps.locate.outputs.dir }}
-        run: ./gradlew :AnkiDroid:testFullDebugUnitTest --stacktrace
+        run: gradle :AnkiDroid:testFullDebugUnitTest --stacktrace
 
       - name: Build installable fullDebug APK
         working-directory: ${{ steps.locate.outputs.dir }}
-        run: ./gradlew :AnkiDroid:assembleFullDebug --stacktrace
+        run: gradle :AnkiDroid:assembleFullDebug --stacktrace
 
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
